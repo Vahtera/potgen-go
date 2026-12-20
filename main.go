@@ -26,6 +26,34 @@ func setNumPotions() int {
 	return 5
 }
 
+// formatPotion builds the middle portion of the potion name based on the combination rule.
+func formatPotion(comb, word, word2, adj, verb string) string {
+	switch comb {
+	case "Word":
+		return word
+	case "AdjWord":
+		return adj + " " + word
+	case "VerAdjWord":
+		return verb + " " + adj + " " + word
+	case "VerbWord":
+		return verb + " " + word
+	case "AdjVerbWord":
+		return adj + " " + verb + " " + word
+	case "AdjVerb":
+		return adj + " " + verb
+	case "Verb":
+		return verb
+	case "Adj":
+		return adj
+	case "WordWord":
+		return word + " " + word2
+	case "VerbWordWord":
+		return verb + " " + word + " " + word2
+	default:
+		return word
+	}
+}
+
 // pickRandom selects a random string from a slice.
 func pickRandom(items []string) string {
 	return items[rand.IntN(len(items))]
@@ -126,31 +154,7 @@ func main() {
 			libAnna.Black, libAnna.Bold, i+1, libAnna.EndC, valColor, container, libAnna.Bold)
 		eol := fmt.Sprintf(" %s%s", liquid, libAnna.EndC)
 
-		var middle string
-		switch valWordComb {
-		case "Word":
-			middle = word
-		case "AdjWord":
-			middle = adjective + " " + word
-		case "VerAdjWord":
-			middle = verb + " " + adjective + " " + word
-		case "VerbWord":
-			middle = verb + " " + word
-		case "AdjVerbWord":
-			middle = adjective + " " + verb + " " + word
-		case "AdjVerb":
-			middle = adjective + " " + verb
-		case "Verb":
-			middle = verb
-		case "Adj":
-			middle = adjective
-		case "WordWord":
-			middle = word + " " + word2
-		case "VerbWordWord":
-			middle = verb + " " + word + " " + word2
-		default:
-			middle = word
-		}
+		middle := formatPotion(valWordComb, word, word2, adjective, verb)
 
 		fmt.Println(sol + middle + libAnna.NoBold + eol)
 	}
