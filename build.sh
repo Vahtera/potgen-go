@@ -53,7 +53,7 @@ for t in "${TARGETS[@]}"; do
   [[ "$arch" == "arm" ]] && extra_env+=(GOARM=6)
 
   env CGO_ENABLED=0 GOOS="$os" GOARCH="$arch" "${extra_env[@]}" \
-    go build -trimpath -ldflags "-s -w -X ${MODULE}/internal/app.Version=${VERSION}" -o "$bin_out" .
+    go build -trimpath -ldflags "-s -w -X main.Version=${VERSION}" -o "$bin_out" .
 
   # Copy required .txt files (and optional LICENSE/README) into staging folder
   cp "${WORD_FILES[@]}" "$stage_dir/"

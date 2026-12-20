@@ -1,6 +1,7 @@
 package main
 
 import (
+	"flag"
 	"fmt"
 	"log"
 	"math/rand/v2"
@@ -11,6 +12,9 @@ import (
 
 	"github.com/Vahtera/libAnna"
 )
+
+// Version is stamped at build time via -ldflags "-X main.Version=..."
+var Version = "dev"
 
 // setNumPotions checks CLI arguments for a positive integer, defaulting to 5.
 func setNumPotions() int {
@@ -70,6 +74,17 @@ func capitalize(s string) string {
 }
 
 func main() {
+
+	var showVersion bool
+	flag.BoolVar(&showVersion, "v", false, "Print version information and exit")
+	flag.BoolVar(&showVersion, "version", false, "Print version information and exit")
+	flag.Parse()
+
+	if showVersion {
+		fmt.Printf("potGen %s\n", Version)
+		return
+	}
+
 	numPotions := setNumPotions()
 
 	wordCombinations := []string{
